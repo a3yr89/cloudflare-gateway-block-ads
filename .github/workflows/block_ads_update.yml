@@ -24,10 +24,11 @@ jobs:
         run: |
           chmod +x block_ads.sh
           ./block_ads.sh
+          exit 1
       - name: Send Discord notification on failure
         if: failure()
         env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TON }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
         run: |
           EVENT_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
           LOG_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
