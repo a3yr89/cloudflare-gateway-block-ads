@@ -1,5 +1,6 @@
 name: Block ads update
 
+
 on:
   workflow_dispatch:
   schedule:
@@ -26,7 +27,7 @@ jobs:
       - name: Send Discord notification on failure
         if: failure()
         env:
-          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TON }}
         run: |
           EVENT_TIME=$(date -u +"%Y-%m-%d %H:%M:%S UTC")
           LOG_URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
